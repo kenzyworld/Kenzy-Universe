@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>أجمل واحدة في الدنيا هي كنزي ❤️</title>
+    <style>
+        /* Reset & Base Styles */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-dark: #1a1025;
+            --bg-mid: #2d1b3d;
+            --rose-light: #f4b8c4;
+            --rose-deep: #d88fa3;
+            --text-main: #f9edf1;
+            --text-muted: #d8c3cb;
+            --glass-bg: rgba(255, 255, 255, 0.055);
+            --glass-border: rgba(244, 184, 196, 0.2);
+            --glass-border-active: rgba(244, 184, 196, 0.68);
+            --admin-bg: #1e0b16;
+            --admin-card: rgba(74, 22, 46, 0.55);
+            --admin-border: rgba(244, 143, 177, 0.28);
+            --admin-pink: #ff6b9d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(160deg, var(--bg-dark) 0%, #241433 48%, var(--bg-mid) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            line-height: 1.75;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Canvas */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Unified Entry Gate Overlay */
+        .gate-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at 50% 20%, rgba(110, 26, 62, 0.45), rgba(18, 8, 24, 0.96) 72%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            pointer-events: auto;
+        }
+
+        .gate-overlay.hidden {
+            display: none;
+            pointer-events: none;
+        }
+
+        .gate-card {
+            width: 100%;
+            max-width: 410px;
+            border-radius: 28px;
+            padding: 28px 22px;
+            background: rgba(52, 16, 36, 0.78);
+            border: 1px solid rgba(244, 184, 196, 0.34);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            text-align: center;
+            animation: fadeUp 0.35s ease forwards;
+        }
+
+        .gate-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: radial-gradient(circle at 35% 30%, rgba(255, 107, 157, 0.35), rgba(26, 16, 37, 0.65));
+            border: 1.5px solid rgba(244, 184, 196, 0.5);
+            box-shadow: 0 0 26px rgba(255, 107, 157, 0.25);
+        }
+
+        .gate-title {
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: var(--rose-light);
+            margin-bottom: 6px;
+        }
+
+        .gate-sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .gate-input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 16px;
+            border: 1.5px solid rgba(244, 184, 196, 0.35);
+            background: rgba(20, 8, 22, 0.65);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1.05rem;
+            text-align: center;
+            direction: ltr;
+            outline: none;
+            margin-bottom: 12px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .gate-input:focus {
+            border-color: var(--admin-pink);
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.2);
+        }
+
+        .gate-error {
+            min-height: 22px;
+            font-size: 0.88rem;
+            color: #ff9eb8;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .gate-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Top Bar for Unlocked Site */
+        .top-utility-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(244, 184, 196, 0.22);
+            backdrop-filter: blur(10px);
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.82rem;
+            color: var(--rose-light);
+            font-weight: 700;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #5cf29c;
+            box-shadow: 0 0 10px #5cf29c;
+        }
+
+        .top-utility-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mini-pill-btn {
+            border: 1px solid rgba(244, 184, 196, 0.35);
+            background: rgba(244, 184, 196, 0.12);
+            color: var(--rose-light);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        /* Main Centered Container */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 16px 16px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            pointer-events: auto;
+        }
+
+        .app-container.locked-blur {
+            filter: blur(10px);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Glassmorphic Card */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 26px;
+            padding: 24px 18px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 12px 32px rgba(8, 3, 15, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* Typography */
+        .section-title {
+            font-size: 1.38rem;
+            font-weight: 700;
+            color: var(--rose-light);
+            text-align: center;
+            margin-bottom: 6px;
+        }
+
+        .section-sub {
+            font-size: 0.94rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 18px;
+            line-height: 1.65;
+        }
+
+        /* 1. Hero Section */
+        .hero-card {
+            text-align: center;
+            padding: 32px 20px 26px;
+        }
+
+        .hero-title {
+            font-size: 1.82rem;
+            font-weight: 800;
+            color: var(--rose-light);
+            margin-bottom: 10px;
+            text-shadow: 0 2px 18px rgba(244, 184, 196, 0.32);
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.8;
+        }
+
+        .heart-btn-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .glow-heart-btn {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(244, 184, 196, 0.55);
+            background: radial-gradient(circle at 35% 30%, rgba(244, 184, 196, 0.35), rgba(216, 143, 163, 0.16) 65%, rgba(26, 16, 37, 0.45));
+            color: #ff6b8b;
+            font-size: 2.5rem;
+            cursor: pointer;
+            touch-action: manipulation;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 28px rgba(244, 184, 196, 0.38), inset 0 0 18px rgba(244, 184, 196, 0.18);
+            animation: heartbeat 2.4s ease-in-out infinite;
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        }
+
+        .glow-heart-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.08); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.06); }
+            56% { transform: scale(1); }
+        }
+
+        .heart-hint {
+            font-size: 0.86rem;
+            color: var(--rose-deep);
+        }
+
+        .hero-message-box {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 18px;
+            background: rgba(244, 184, 196, 0.12);
+            border: 1px solid rgba(244, 184, 196, 0.38);
+            color: var(--text-main);
+            font-size: 0.98rem;
+            line-height: 1.8;
+            display: none;
+            animation: fadeUp 0.35s ease forwards;
+        }
+
+        .hero-message-box.show {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. Heartfelt Letter */
+        .letter-content {
+            background: rgba(26, 16, 37, 0.38);
+            border: 1px solid rgba(244, 184, 196, 0.18);
+            border-radius: 20px;
+            padding: 18px 16px;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            line-height: 1.95;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .letter-sign {
+            margin-top: 6px;
+            text-align: left;
+            color: var(--rose-light);
+            font-weight: 700;
+            font-size: 0.96rem;
+        }
+
+        /* 3 & 4. Accordion Cards */
+        .accordion-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .accordion-card {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(244, 184, 196, 0.22);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .accordion-card.open {
+            background: rgba(244, 184, 196, 0.11);
+            border-color: var(--glass-border-active);
+            box-shadow: 0 6px 22px rgba(244, 184, 196, 0.18);
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            border: none;
+            background: transparent;
+            padding: 15px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            touch-action: manipulation;
+            text-align: right;
+        }
+
+        .accordion-card.open .accordion-trigger {
+            color: var(--rose-light);
+        }
+
+        .accordion-badge {
+            flex-shrink: 0;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--rose-light);
+            background: rgba(244, 184, 196, 0.12);
+            border: 1px solid rgba(244, 184, 196, 0.3);
+            transition: background-color 0.22s ease, color 0.22s ease;
+        }
+
+        .accordion-card.open .accordion-badge {
+            background: var(--rose-light);
+            color: var(--bg-dark);
+            border-color: var(--rose-light);
+        }
+
+        .accordion-panel {
+            display: none;
+            padding: 12px 16px 16px;
+            font-size: 0.95rem;
+            line-height: 1.85;
+            color: var(--text-main);
+            border-top: 1px dashed rgba(244, 184, 196, 0.22);
+        }
+
+        .accordion-card.open .accordion-panel {
+            display: block;
+            animation: fadeUp 0.28s ease forwards;
+        }
+
+        /* 5. Message Jar */
+        .jar-display {
+            min-height: 114px;
+            padding: 20px 16px;
+            border-radius: 20px;
+            background: rgba(26, 16, 37, 0.45);
+            border: 1.5px dashed rgba(244, 184, 196, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text-main);
+            line-height: 1.85;
+            margin-bottom: 16px;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        .jar-display.switching {
+            opacity: 0.25;
+            transform: scale(0.98);
+        }
+
+        .jar-number {
+            color: var(--rose-light);
+            font-weight: 800;
+            margin-left: 4px;
+        }
+
+        .primary-btn {
+            width: 100%;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 20px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #20122c;
+            background: linear-gradient(135deg, var(--rose-light), var(--rose-deep));
+            cursor: pointer;
+            touch-action: manipulation;
+            box-shadow: 0 8px 22px rgba(216, 143, 163, 0.32);
+            transition: transform 0.16s ease, filter 0.2s ease;
+        }
+
+        .primary-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* 6. Breathing Exercise */
+        .breath-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            padding: 10px 0 6px;
+        }
+
+        .breath-circle-outer {
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(244, 184, 196, 0.12) 0%, rgba(244, 184, 196, 0.02) 70%);
+            border: 1px solid rgba(244, 184, 196, 0.2);
+        }
+
+        .breath-circle {
+            width: 106px;
+            height: 106px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, rgba(244, 184, 196, 0.65), rgba(216, 143, 163, 0.28));
+            border: 2px solid rgba(244, 184, 196, 0.72);
+            box-shadow: 0 0 28px rgba(244, 184, 196, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: center;
+            transition: transform 3.8s ease-in-out, box-shadow 3.8s ease-in-out;
+        }
+
+        .breath-circle.inhale {
+            transform: scale(1.4);
+            box-shadow: 0 0 42px rgba(244, 184, 196, 0.6);
+            transition-duration: 4s;
+        }
+
+        .breath-circle.hold {
+            transform: scale(1.4);
+            box-shadow: 0 0 36px rgba(244, 184, 196, 0.5);
+            transition-duration: 0.4s;
+        }
+
+        .breath-circle.exhale {
+            transform: scale(0.95);
+            box-shadow: 0 0 18px rgba(244, 184, 196, 0.25);
+            transition-duration: 4s;
+        }
+
+        .secondary-btn {
+            padding: 12px 28px;
+            border-radius: 999px;
+            border: 1.5px solid var(--rose-light);
+            background: rgba(244, 184, 196, 0.14);
+            color: var(--rose-light);
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+            transition: background-color 0.2s ease, transform 0.16s ease;
+        }
+
+        .secondary-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* 7. Closing Section */
+        .closing-card {
+            text-align: center;
+        }
+
+        .closing-text {
+            font-size: 1rem;
+            color: var(--text-main);
+            line-height: 1.9;
+            margin-bottom: 16px;
+        }
+
+        .hug-reveal-box {
+            display: none;
+            margin-bottom: 16px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            background: rgba(244, 184, 196, 0.12);
+            border: 1px solid rgba(244, 184, 196, 0.36);
+            color: var(--rose-light);
+            font-weight: 700;
+            font-size: 0.98rem;
+            animation: fadeUp 0.35s ease forwards;
+        }
+
+        .hug-reveal-box.show {
+            display: block;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.82rem;
+            color: rgba(216, 195, 203, 0.72);
+            margin-top: 4px;
+        }
+
+        /* Secret Admin Control Panel Drawer */
+        .admin-drawer {
+            position: fixed;
+            inset: 0;
+            z-index: 2500;
+            background: linear-gradient(180deg, #270b1a 0%, #1a0712 55%, #12050c 100%);
+            overflow-y: auto;
+            padding: 18px 14px 64px;
+            display: none;
+            pointer-events: none;
+        }
+
+        .admin-drawer.open {
+            display: block;
+            pointer-events: auto;
+            animation: fadeUp 0.28s ease forwards;
+        }
+
+        .admin-shell {
+            max-width: 520px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .admin-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 14px;
+            border-radius: 20px;
+            background: rgba(95, 25, 58, 0.55);
+            border: 1px solid var(--admin-border);
+        }
+
+        .admin-top-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #ffd6e5;
+        }
+
+        .admin-top-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .admin-close-btn {
+            border: 1px solid rgba(255, 182, 208, 0.4);
+            background: rgba(255, 107, 157, 0.2);
+            color: #fff;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .admin-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .admin-kpi-pink {
+            border-radius: 20px;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff5e96, #d93c74);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            box-shadow: 0 10px 24px rgba(217, 60, 116, 0.35);
+        }
+
+        .admin-kpi-dark {
+            border-radius: 20px;
+            padding: 14px;
+            background: var(--admin-card);
+            border: 1px solid var(--admin-border);
+            color: #ffe8f0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .kpi-val {
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .kpi-lbl {
+            font-size: 0.78rem;
+            opacity: 0.9;
+        }
+
+        .admin-panel {
+            border-radius: 22px;
+            padding: 15px 14px;
+            background: var(--admin-card);
+            border: 1px solid var(--admin-border);
+        }
+
+        .admin-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .admin-panel-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #ffd6e5;
+        }
+
+        .admin-clear-btn {
+            border: 1px solid rgba(255, 160, 190, 0.45);
+            background: rgba(44, 9, 24, 0.75);
+            color: #ffd6e5;
+            border-radius: 999px;
+            padding: 6px 12px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .admin-sub-box {
+            border-radius: 16px;
+            padding: 12px 14px;
+            background: rgba(34, 9, 21, 0.68);
+            border: 1px solid rgba(244, 143, 177, 0.2);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .admin-sub-box:last-child {
+            margin-bottom: 0;
+        }
+
+        .admin-sub-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #ffe8f0;
+        }
+
+        .admin-sub-hint {
+            font-size: 0.78rem;
+            color: #d6a4b7;
+        }
+
+        .admin-pill-stat {
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 107, 157, 0.18);
+            border: 1px solid rgba(255, 107, 157, 0.45);
+            color: #ffb8d0;
+            font-size: 0.82rem;
+            font-weight: 800;
+        }
+
+        .envelope-log-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .envelope-row {
+            border-radius: 15px;
+            padding: 10px 12px;
+            background: rgba(255, 240, 246, 0.94);
+            color: #2b0d1b;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .envelope-row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .envelope-row-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: #6d2b49;
+            font-weight: 600;
+        }
+
+        .section-bars-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .section-bar-card {
+            border-radius: 16px;
+            padding: 11px 13px;
+            background: rgba(255, 244, 248, 0.96);
+            color: #240a16;
+        }
+
+        .section-bar-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .section-bar-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: #e6d5dc;
+            overflow: hidden;
+        }
+
+        .section-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #ff5c93, #c83e75);
+            transition: width 0.35s ease;
+        }
+
+        .visit-table-wrap {
+            overflow-x: auto;
+            border-radius: 16px;
+            background: rgba(28, 7, 17, 0.75);
+            border: 1px solid rgba(244, 143, 177, 0.22);
+        }
+
+        .visit-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+            text-align: right;
+        }
+
+        .visit-table th,
+        .visit-table td {
+            padding: 9px 8px;
+            border-bottom: 1px solid rgba(244, 143, 177, 0.14);
+            white-space: nowrap;
+        }
+
+        .visit-table th {
+            color: #ffb8d0;
+            font-weight: 800;
+            background: rgba(95, 25, 58, 0.45);
+        }
+
+        .admin-empty {
+            text-align: center;
+            padding: 16px 10px;
+            font-size: 0.86rem;
+            color: #e6bdcd;
+        }
+
+        .admin-note {
+            font-size: 0.76rem;
+            color: #d8a7b9;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        /* Floating Hearts Burst */
+        .floating-heart {
+            position: fixed;
+            z-index: 999;
+            pointer-events: none;
+            font-size: 1.4rem;
+            animation: floatUpHeart 2.3s ease-out forwards;
+        }
+
+        @keyframes floatUpHeart {
+            0% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(0.75) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--drift-x, 0px), var(--rise-y, -230px), 0) scale(1.25) rotate(var(--rot, 18deg));
+            }
+        }
+
+        /* Toast Banner */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 24px;
+            transform: translateX(-50%) translateY(90px);
+            background: rgba(34, 19, 48, 0.96);
+            color: var(--rose-light);
+            border: 1px solid rgba(244, 184, 196, 0.5);
+            border-radius: 999px;
+            padding: 12px 22px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            white-space: nowrap;
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: transform 0.32s ease, opacity 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Unified Entry Gate (19109 -> Site, 1010 -> Secret Control Panel) -->
+    <div id="entry-gate" class="gate-overlay" role="dialog" aria-modal="true" aria-labelledby="entry-gate-title">
+        <form id="entry-gate-form" class="gate-card" novalidate>
+            <div class="gate-icon">🔐</div>
+            <h2 id="entry-gate-title" class="gate-title">مكان كنزي السري ❤️</h2>
+            <p class="gate-sub">اكتبي كلمة السر عشان تفتحي الصفحة الخاصة بيكي</p>
+            <input id="entry-password-input" class="gate-input" type="text" dir="ltr" inputmode="numeric" placeholder="اكتبي كلمة السر..." autocomplete="off" autocapitalize="off" spellcheck="false">
+            <div id="entry-error" class="gate-error" role="alert"></div>
+            <div class="gate-actions">
+                <button id="entry-submit-btn" class="primary-btn" type="submit">دخول ❤️</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Main Romantic Site (100% Preserved) -->
+    <main id="main-app" class="app-container locked-blur">
+        <div class="top-utility-bar">
+            <div class="live-pill">
+                <span class="live-dot"></span>
+                <span>متابعة لحظية مفعلة</span>
+            </div>
+            <div class="top-utility-actions">
+                <button id="lock-site-btn" class="mini-pill-btn" type="button">قفل</button>
+            </div>
+        </div>
+
+        <!-- 1. Hero Section -->
+        <section id="sec-hero" class="glass-card hero-card" data-section-key="hero">
+            <h1 class="hero-title">يا كنزي.. يا كوكي ❤️</h1>
+            <p class="hero-subtitle">
+                عملتلك المكان الصغير ده عشان يفضل يفكرك بيا..
+                <br>
+                وعشان عمرك ما تحسي إنك لوحدك ثانية واحدة.
+            </p>
+            <div class="heart-btn-wrap">
+                <button id="hero-heart-btn" class="glow-heart-btn" type="button" aria-label="دوسي على القلب">❤️</button>
+                <span class="heart-hint">اضغطي هنا لو عايزة تحسي إني جنبك</span>
+            </div>
+            <div id="hero-message-box" class="hero-message-box" role="status" aria-live="polite">
+                بحبك يا كوكي، ومتفكريش إنك لوحدك ثانية واحدة. أنا موجود عشانك وفي صفك ومستنيكي دايماً ❤️
+            </div>
+        </section>
+
+        <!-- 2. Heartfelt Letter Section -->
+        <section id="sec-letter" class="glass-card" data-section-key="letter">
+            <h2 class="section-title">رسالة من قلبي ليكي</h2>
+            <p class="section-sub">كلام طالع من قلبي بجد عشانك إنتي وبس</p>
+            <div class="letter-content">
+                <p>
+                    يا كوكي، عايزك تقرأي الكلام ده وإنتي متأكدة إن كل حرف فيه طالع من قلبي بجد.. إنتي مش مجرد شخص غالي في حياتي، إنتي المكان اللي برتاح فيه، والضحكة اللي بتهون عليا أي يوم تقيل، وأغلى حاجة ربنا رزقني بيها.
+                </p>
+                <p>
+                    عارف إن أوقات الدنيا بتضغط عليكي وتيجي لحظات بتحسي فيها إنك مخنوقة أو مش قادرة تحكي، بس عايزك تفتكري دايماً إني في صفك ومعاكي ومش هسيبك لوحدك أبداً.. لا في فرحك ولا في زعلك ولا في أي لحظة تعب.
+                </p>
+                <p>
+                    أنا بحبك بكل تفاصيلك، بهدوئك وعنادك وزعلك قبل ضحكتك، ومهما حصل بينا أو حوالينا، مكانك جوه قلبي ثابت ومحدش يقدر يقرب منه. أول ما تتضايقي أو تحسي إنك محتاجة تتكلمي، افتحي الشات وابعتيلي فوراً.. أنا دايماً مستنيكي وهسمعك من غير ما أمل لحظة.
+                </p>
+                <div class="letter-sign">دايماً معاكي وفي ضهرك ❤️</div>
+            </div>
+        </section>
+
+        <!-- 3. Moods Accordion Section -->
+        <section id="sec-moods" class="glass-card" data-section-key="moods">
+            <h2 class="section-title">حاسة بإيه دلوقتي؟</h2>
+            <p class="section-sub">دوسي على الإحساس اللي حاسة بيه دلوقتي.. وهتلاقيني برد عليكي فوراً</p>
+            <div class="accordion-list">
+                <div class="accordion-card" data-envelope-id="mood-sad" data-envelope-label="ظرف: مضايقة ومخنوقة 😔">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">
+                        <span>😔 مضايقة ومخنوقة</span>
+                        <span class="accordion-badge">افتحيه</span>
+                    </button>
+                    <div class="accordion-panel">
+                        حقك تتضايقي وحقك تطلعي كل اللي جواكي، مش لازم تمثلي إنك تمام. أنا هنا عشانك دلوقتي، افتحي الشات واحكيلي إيه اللي مزعلك، أو حتى ابعتيلي كلمة واحدة وهتلاقيني موجود عشانك فوراً.
+                    </div>
+                </div>
+
+                <div class="accordion-card" data-envelope-id="mood-tired" data-envelope-label="ظرف: تعبانة ومضغوطة 😓">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">
+                        <span>😓 تعبانة ومضغوطة</span>
+                        <span class="accordion-badge">افتحيه</span>
+                    </button>
+                    <div class="accordion-panel">
+                        إنتي بتعملي اللي عليكي وزيادة، وطبيعي تتعبي. خدي بريك شوية من كل حاجة، متقسيش على نفسك. إنتي شاطرة وقوية وأنا فخور بيكي جداً، وهتعدي الفترة دي وأنا معاكي.
+                    </div>
+                </div>
+
+                <div class="accordion-card" data-envelope-id="mood-burden" data-envelope-label="ظرف: خايفة أتقل عليك 🥺">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">
+                        <span>🥺 خايفة أتقل عليك</span>
+                        <span class="accordion-badge">افتحيه</span>
+                    </button>
+                    <div class="accordion-panel">
+                        عمري ما شوفتك تقيلة عليا في يوم، ولا عمر ده هيحصل. إنتي أولويتي، وكل همومك هي همومي. كلامك بيريحني أنا كمان وبيقربني منك أكتر.. ابعتيلي في أي وقت ومتردديش ثانية واحدة.
+                    </div>
+                </div>
+
+                <div class="accordion-card" data-envelope-id="mood-reassure" data-envelope-label="ظرف: محتاجة حد يطمني 🤍">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">
+                        <span>🤍 محتاجة حد يطمني</span>
+                        <span class="accordion-badge">افتحيه</span>
+                    </button>
+                    <div class="accordion-panel">
+                        أنا هنا، ومعاكي، ومش رايح في حتة. إنتي أغلى حاجة عندي في الدنيا، وكل حاجة هتتظبط وهتبقى أحسن بإذن الله. طالما إيدينا في إيد بعض، مفيش حاجة تستاهل تخوفك.
+                    </div>
+                </div>
+
+                <div class="accordion-card" data-envelope-id="mood-alone" data-envelope-label="ظرف: حاسة إني لوحدي 🌙">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">
+                        <span>🌙 حاسة إني لوحدي</span>
+                        <span class="accordion-badge">افتحيه</span>
+                    </button>
+                    <div class="accordion-panel">
+                        مستحيل تبقي لوحدك وأنا موجود في الدنيا. حتى لو بينا مسافة أو مش قدامك دلوقتي، قلبي وعقلي دايماً معاكي. ابعتيلي في الشات وهنفضل نتكلم لحد ما تحسي بالأمان وتطمني.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Why You Are Special (3 Cards) -->
+        <section id="sec-special" class="glass-card" data-section-key="special">
+            <h2 class="section-title">ليه إنتي مميزة عندي؟</h2>
+            <p class="section-sub">دوسي على كل كارت عشان تفتكري قد إيه إنتي غالية أوي</p>
+            <div class="accordion-list">
+                <div class="accordion-card" data-envelope-id="special-heart" data-envelope-label="ظرف: طيبة قلبك 🤍">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">
+                        <span>🤍 طيبة قلبك</span>
+                        <span class="accordion-badge">افتحيه</span>
+                    </button>
+                    <div class="accordion-panel">
+                        قلبك نضيف وأبيض وحنين جداً، ودي أكتر حاجة بتخليكي مختلفة عن أي حد تاني. إنتي بتحسي بالناس وبتدي من غير ما تستني مقابل، وعشان كده تستاهلي الدنيا كلها تكون حنينة عليكي.
+                    </div>
+                </div>
+
+                <div class="accordion-card" data-envelope-id="special-days" data-envelope-label="ظرف: بتخلّي أيامي أحلى ✨">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">
+                        <span>✨ بتخلّي أيامي أحلى</span>
+                        <span class="accordion-badge">افتحيه</span>
+                    </button>
+                    <div class="accordion-panel">
+                        وجودك في يومي بيفرق أوي، كلمة واحدة منك أو رسالة صغيرة بتغيّر مزاجي وتخلي اليوم له طعم تاني خالص. إنتي سبب كبير إني أبتسم من قلبي.
+                    </div>
+                </div>
+
+                <div class="accordion-card" data-envelope-id="special-smile" data-envelope-label="ظرف: ضحكتك ووجودك 🌸">
+                    <button class="accordion-trigger" type="button" aria-expanded="false">
+                        <span>🌸 ضحكتك ووجودك</span>
+                        <span class="accordion-badge">افتحيه</span>
+                    </button>
+                    <div class="accordion-panel">
+                        ضحكتك بتطمني وتفرحني أكتر مما تتخيلي، ونفسي دايماً أشوفك مبسوطة ومرتاحة البال عشان ضحكتك دي غالية عندي أوي.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Message Jar -->
+        <section id="sec-jar" class="glass-card" data-section-key="jar">
+            <h2 class="section-title">برطمان الرسائل 💌</h2>
+            <p class="section-sub">كل ما تحتاجي تطمني، طلّعي رسالة جديدة من قلبي</p>
+            <div id="jar-display" class="jar-display" aria-live="polite">
+                <span><span class="jar-number">1.</span> يا كوكي.. لو الدنيا كلها ضايقتك، أنا دايماً البيت والأمان اللي ترجعيله في أي وقت.</span>
+            </div>
+            <button id="jar-btn" class="primary-btn" type="button">طلعيلي رسالة تطمني 💌</button>
+        </section>
+
+        <!-- 6. Breathing Exercise -->
+        <section id="sec-breath" class="glass-card" data-section-key="breath">
+            <h2 class="section-title">خدي نفس معايا</h2>
+            <p class="section-sub">لو متوترة أو مخنوقة، امشي مع الدايرة دقيقة واحدة بس</p>
+            <div class="breath-area">
+                <div class="breath-circle-outer">
+                    <div id="breath-circle" class="breath-circle">جاهزة؟</div>
+                </div>
+                <button id="breath-btn" class="secondary-btn" type="button">ابدئي التمرين</button>
+            </div>
+        </section>
+
+        <!-- 7. Closing Message Section -->
+        <section id="sec-closing" class="glass-card closing-card" data-section-key="closing">
+            <h2 class="section-title">قبل ما تقفلي الصفحة ❤️</h2>
+            <p class="closing-text">
+                عايزك تفتكري إنك أغلى حد عندي في الدنيا، وإني بحبك أكتر مما الكلام يقدر يوصف. مهما حصل، افتحي الشات وابعتيلي.. أنا مستنيكي دايماً يا كوكي.
+            </p>
+            <div id="hug-reveal-box" class="hug-reveal-box" role="status" aria-live="polite">
+                وصل حضنك يا كوكي.. وإيدي دايماً في إيدك ومش هسيبك أبداً 🤗❤️
+            </div>
+            <button id="hug-btn" class="primary-btn" type="button">ابعتيلي حضن 🤗</button>
+        </section>
+
+        <div class="footer-note">معمول بحب مخصوص عشان كنزي (كوكي) ❤️</div>
+    </main>
+
+    <!-- Secret Admin Control Panel Drawer -->
+    <aside id="admin-drawer" class="admin-drawer" aria-label="لوحة التحكم السرية" aria-hidden="true">
+        <div class="admin-shell">
+            <div class="admin-top-bar">
+                <div class="admin-top-title">👀 فتحت وشافت إيه • لوحة كنزي</div>
+                <div class="admin-top-actions">
+                    <button id="admin-refresh-btn" class="admin-close-btn" type="button">تحديث</button>
+                    <button id="admin-back-site-btn" class="admin-close-btn" type="button">رجوع للموقع</button>
+                    <button id="admin-lock-btn" class="admin-close-btn" type="button">قفل / خروج</button>
+                </div>
+            </div>
+
+            <!-- Top KPI Summary Cards -->
+            <div class="admin-kpi-grid">
+                <div class="admin-kpi-pink">
+                    <span id="kpi-total-duration" class="kpi-val">0 د 0 ث</span>
+                    <span class="kpi-lbl">💌 إجمالي المدة</span>
+                </div>
+                <div class="admin-kpi-dark">
+                    <span id="kpi-live-status" class="kpi-val">متابعة لحظية</span>
+                    <span id="kpi-live-sub" class="kpi-lbl">حالة كنزي دلوقتي</span>
+                </div>
+                <div class="admin-kpi-dark">
+                    <span id="kpi-scroll-pct" class="kpi-val">0%</span>
+                    <span class="kpi-lbl">نسبة التصفح والوصول</span>
+                </div>
+                <div class="admin-kpi-dark">
+                    <span id="kpi-login-attempts" class="kpi-val">0 محاولة</span>
+                    <span class="kpi-lbl">🔒 سجل محاولات الدخول</span>
+                </div>
+            </div>
+
+            <!-- Envelopes Opened & Time Spent Inside Each Envelope -->
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3 class="admin-panel-title">✉️ فتحت الظرف إيه وقعدت فيه قد إيه</h3>
+                    <span id="envelope-total-badge" class="admin-pill-stat">0 فتح</span>
+                </div>
+                <div id="envelope-tracker-list" class="envelope-log-list">
+                    <div class="admin-empty">لسه مفيش ظروف مفتوحة... أول ما كنزي تفتح ظرف هيظهر هنا مع المدة ❤️</div>
+                </div>
+            </div>
+
+            <!-- Extra Interactive Events (Jar draws, Heart, Hug, Breath) -->
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3 class="admin-panel-title">💌 سجل التفاعلات والرسائل</h3>
+                </div>
+                <div class="admin-sub-box">
+                    <div>
+                        <div class="admin-sub-label">برطمان الرسائل (رقم الرسالة)</div>
+                        <div id="admin-jar-history" class="admin-sub-hint">لم يتم سحب رسائل بعد</div>
+                    </div>
+                    <span id="admin-jar-count" class="admin-pill-stat">0</span>
+                </div>
+                <div class="admin-sub-box">
+                    <div>
+                        <div class="admin-sub-label">القلب المضيء + الأحضان + التنفس</div>
+                        <div id="admin-extra-summary" class="admin-sub-hint">قلب: 0 • حضن: 0 • تنفس: 0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section Time Breakdown -->
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3 class="admin-panel-title">توزيع الوقت على الأقسام:</h3>
+                </div>
+                <div id="section-time-bars" class="section-bars-list"></div>
+            </div>
+
+            <!-- Visits & Sessions Log -->
+            <div class="admin-panel">
+                <div class="admin-panel-header">
+                    <h3 class="admin-panel-title">سجل زيارات وجلسات كنزي ❤️</h3>
+                    <button id="clear-logs-btn" class="admin-clear-btn" type="button">مسح زيارة الموقع 🗑️</button>
+                </div>
+                <div class="visit-table-wrap">
+                    <table class="visit-table">
+                        <thead>
+                            <tr>
+                                <th>الدخول</th>
+                                <th>الخروج</th>
+                                <th>الجهاز والمتصفح</th>
+                                <th>المدة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="visits-tbody">
+                            <tr>
+                                <td colspan="4" class="admin-empty">مفيش زيارات مسجلة لسه... أول ما تدخل كنزي هيظهر سجلها هنا ❤️</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <p class="admin-note">
+                ملاحظة: التسجيل يتم محلياً عبر التخزين المتاح على نفس المتصفح/الجهاز. للمتابعة اللحظية من هاتفك عن بُعد أثناء دخول كنزي من هاتف آخر، اربط الأحداث بقاعدة بيانات مثل Firebase أو Supabase.
+            </p>
+        </div>
+    </aside>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =========================================================================
+            // Passwords & Storage Keys
+            // =========================================================================
+            const ENTRY_PASSWORD = "19109";
+            const ADMIN_PASSWORD = "1010";
+            const STORAGE_KEY = "kenzy_romantic_telemetry_v1";
+
+            const SECTION_DEFS = [
+                { key: "hero", label: "البطل والقلب ❤️" },
+                { key: "letter", label: "الجواب والرسالة" },
+                { key: "moods", label: "ظروف: حاسة بإيه دلوقتي؟" },
+                { key: "special", label: "ظروف: ليه إنتي مميزة؟" },
+                { key: "jar", label: "برطمان الرسائل 💌" },
+                { key: "breath", label: "تمرين التنفس" },
+                { key: "closing", label: "الختام والحضن 🤗" }
+            ];
+
+            // Safe storage wrapper (works in file://, mobile file managers, and restricted sandboxes)
+            const memoryFallback = {};
+            function safeGetItem(key) {
+                try {
+                    if (window.localStorage) return window.localStorage.getItem(key);
+                } catch (e) {}
+                try {
+                    if (window.sessionStorage) return window.sessionStorage.getItem(key);
+                } catch (e) {}
+                return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+            }
+
+            function safeSetItem(key, value) {
+                memoryFallback[key] = value;
+                try {
+                    if (window.localStorage) window.localStorage.setItem(key, value);
+                } catch (e) {}
+                try {
+                    if (window.sessionStorage) window.sessionStorage.setItem(key, value);
+                } catch (e) {}
+            }
+
+            function detectDeviceBrowser() {
+                const ua = navigator.userAgent || "";
+                let device = "كمبيوتر";
+                if (/iPhone/i.test(ua)) device = "iPhone";
+                else if (/iPad/i.test(ua)) device = "iPad";
+                else if (/Android/i.test(ua)) device = "Android";
+                else if (/Mobile/i.test(ua)) device = "موبايل";
+
+                let browser = "متصفح";
+                if (/Edg/i.test(ua)) browser = "Edge";
+                else if (/OPR|Opera/i.test(ua)) browser = "Opera";
+                else if (/CriOS|Chrome/i.test(ua)) browser = "Chrome";
+                else if (/FxiOS|Firefox/i.test(ua)) browser = "Firefox";
+                else if (/Safari/i.test(ua)) browser = "Safari";
+
+                return device + " • " + browser;
+            }
+
+            function formatTimeShort(ts) {
+                if (!ts) return "—";
+                try {
+                    return new Date(ts).toLocaleTimeString("ar-EG", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit"
+                    });
+                } catch (e) {
+                    return "—";
+                }
+            }
+
+            function formatDuration(seconds) {
+                const s = Math.max(0, Math.floor(seconds || 0));
+                const mins = Math.floor(s / 60);
+                const secs = s % 60;
+                return mins + " د " + secs + " ث";
+            }
+
+            function createDefaultState() {
+                const sectionTime = {};
+                SECTION_DEFS.forEach(function (sec) {
+                    sectionTime[sec.key] = 0;
+                });
+                return {
+                    unlockedEntry: false,
+                    loginAttempts: 0,
+                    failedAttempts: 0,
+                    maxScrollPct: 0,
+                    totalActiveSeconds: 0,
+                    sectionTime: sectionTime,
+                    envelopes: {},
+                    jarDraws: [],
+                    heartClicks: 0,
+                    hugClicks: 0,
+                    breathStarts: 0,
+                    visits: []
+                };
+            }
+
+            function loadState() {
+                const fallback = createDefaultState();
+                try {
+                    const raw = safeGetItem(STORAGE_KEY);
+                    if (!raw) return fallback;
+                    const parsed = JSON.parse(raw);
+                    return Object.assign(fallback, parsed, {
+                        sectionTime: Object.assign(fallback.sectionTime, parsed.sectionTime || {}),
+                        envelopes: parsed.envelopes || {},
+                        jarDraws: Array.isArray(parsed.jarDraws) ? parsed.jarDraws : [],
+                        visits: Array.isArray(parsed.visits) ? parsed.visits : []
+                    });
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            let state = loadState();
+            let currentVisitId = null;
+            let activeEnvelopeId = null;
+            let activeEnvelopeStartTs = null;
+            const visibleSections = new Set(["hero"]);
+            let lastTickTs = Date.now();
+
+            function saveState() {
+                try {
+                    safeSetItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+            }
+
+            function startVisitSession() {
+                const now = Date.now();
+                const id = "v_" + now + "_" + Math.random().toString(36).slice(2, 6);
+                currentVisitId = id;
+                state.visits.unshift({
+                    id: id,
+                    entryAt: now,
+                    exitAt: now,
+                    durationSec: 0,
+                    device: detectDeviceBrowser()
+                });
+                if (state.visits.length > 30) state.visits.length = 30;
+                saveState();
+            }
+
+            function closeActiveEnvelopeTimer() {
+                if (!activeEnvelopeId || !activeEnvelopeStartTs) return;
+                const elapsedSec = Math.max(0, (Date.now() - activeEnvelopeStartTs) / 1000);
+                const env = state.envelopes[activeEnvelopeId];
+                if (env) {
+                    env.totalSeconds = (env.totalSeconds || 0) + elapsedSec;
+                    env.currentlyOpen = false;
+                }
+                activeEnvelopeId = null;
+                activeEnvelopeStartTs = null;
+                saveState();
+            }
+
+            function recordEnvelopeOpen(id, label) {
+                closeActiveEnvelopeTimer();
+                const now = Date.now();
+                if (!state.envelopes[id]) {
+                    state.envelopes[id] = {
+                        label: label,
+                        opens: 0,
+                        totalSeconds: 0,
+                        lastOpenedAt: now,
+                        currentlyOpen: true
+                    };
+                }
+                state.envelopes[id].opens += 1;
+                state.envelopes[id].lastOpenedAt = now;
+                state.envelopes[id].currentlyOpen = true;
+                activeEnvelopeId = id;
+                activeEnvelopeStartTs = now;
+                saveState();
+                renderAdminPanel();
+            }
+
+            // Active second-by-second ticker
+            setInterval(function () {
+                const now = Date.now();
+                const deltaSec = Math.min(5, (now - lastTickTs) / 1000);
+                lastTickTs = now;
+
+                if (!state.unlockedEntry || document.hidden) return;
+
+                state.totalActiveSeconds += deltaSec;
+
+                if (visibleSections.size > 0) {
+                    const share = deltaSec / visibleSections.size;
+                    visibleSections.forEach(function (key) {
+                        state.sectionTime[key] = (state.sectionTime[key] || 0) + share;
+                    });
+                }
+
+                if (activeEnvelopeId && state.envelopes[activeEnvelopeId]) {
+                    state.envelopes[activeEnvelopeId].totalSeconds =
+                        (state.envelopes[activeEnvelopeId].totalSeconds || 0) + deltaSec;
+                }
+
+                if (currentVisitId) {
+                    const visit = state.visits.find(function (v) { return v.id === currentVisitId; });
+                    if (visit) {
+                        visit.exitAt = now;
+                        visit.durationSec = Math.round((now - visit.entryAt) / 1000);
+                    }
+                }
+
+                saveState();
+                const drawer = document.getElementById("admin-drawer");
+                if (drawer && drawer.classList.contains("open")) {
+                    renderAdminPanel();
+                }
+            }, 1000);
+
+            // =========================================================================
+            // Admin UI Renderer
+            // =========================================================================
+            function renderAdminPanel() {
+                const totalDurEl = document.getElementById("kpi-total-duration");
+                const liveStatusEl = document.getElementById("kpi-live-status");
+                const liveSubEl = document.getElementById("kpi-live-sub");
+                const scrollEl = document.getElementById("kpi-scroll-pct");
+                const loginEl = document.getElementById("kpi-login-attempts");
+
+                if (totalDurEl) totalDurEl.textContent = formatDuration(state.totalActiveSeconds);
+                if (liveStatusEl) liveStatusEl.textContent = state.unlockedEntry && !document.hidden ? "متابعة لحظية" : "خارج الجلسة";
+                if (liveSubEl) liveSubEl.textContent = state.unlockedEntry ? "كنزي داخل الموقع الآن" : "لم تسجل زيارة نشطة بعد";
+                if (scrollEl) scrollEl.textContent = Math.round(state.maxScrollPct || 0) + "%";
+                if (loginEl) loginEl.textContent = (state.loginAttempts || 0) + " محاولة";
+
+                const envListEl = document.getElementById("envelope-tracker-list");
+                const envBadgeEl = document.getElementById("envelope-total-badge");
+                const envEntries = Object.keys(state.envelopes).map(function (k) {
+                    return Object.assign({ id: k }, state.envelopes[k]);
+                }).sort(function (a, b) {
+                    return (b.lastOpenedAt || 0) - (a.lastOpenedAt || 0);
+                });
+
+                const totalOpens = envEntries.reduce(function (sum, item) { return sum + (item.opens || 0); }, 0);
+                if (envBadgeEl) envBadgeEl.textContent = totalOpens + " فتح";
+
+                if (envListEl) {
+                    if (envEntries.length === 0) {
+                        envListEl.innerHTML = '<div class="admin-empty">لسه مفيش ظروف مفتوحة... أول ما كنزي تفتح ظرف هيظهر هنا مع المدة ❤️</div>';
+                    } else {
+                        envListEl.innerHTML = envEntries.map(function (item) {
+                            const statusTag = item.currentlyOpen ? " • مفتوح الآن" : "";
+                            return (
+                                '<div class="envelope-row">' +
+                                    '<div class="envelope-row-top">' +
+                                        '<span>' + item.label + statusTag + '</span>' +
+                                        '<span>قعدت فيه: ' + formatDuration(item.totalSeconds) + '</span>' +
+                                    '</div>' +
+                                    '<div class="envelope-row-meta">' +
+                                        '<span>عدد الفتح: ' + item.opens + ' مرة</span>' +
+                                        '<span>آخر فتح: ' + formatTimeShort(item.lastOpenedAt) + '</span>' +
+                                    '</div>' +
+                                '</div>'
+                            );
+                        }).join("");
+                    }
+                }
+
+                const jarCountEl = document.getElementById("admin-jar-count");
+                const jarHistEl = document.getElementById("admin-jar-history");
+                const extraSumEl = document.getElementById("admin-extra-summary");
+                if (jarCountEl) jarCountEl.textContent = String(state.jarDraws.length);
+                if (jarHistEl) {
+                    jarHistEl.textContent = state.jarDraws.length
+                        ? "الأرقام المسحوبة: " + state.jarDraws.slice(-12).join(" ، ")
+                        : "لم يتم سحب رسائل بعد";
+                }
+                if (extraSumEl) {
+                    extraSumEl.textContent =
+                        "قلب: " + (state.heartClicks || 0) +
+                        " • حضن: " + (state.hugClicks || 0) +
+                        " • تنفس: " + (state.breathStarts || 0);
+                }
+
+                const barsEl = document.getElementById("section-time-bars");
+                if (barsEl) {
+                    let maxSec = 1;
+                    SECTION_DEFS.forEach(function (sec) {
+                        const val = state.sectionTime[sec.key] || 0;
+                        if (val > maxSec) maxSec = val;
+                    });
+
+                    barsEl.innerHTML = SECTION_DEFS.map(function (sec) {
+                        const val = state.sectionTime[sec.key] || 0;
+                        const pct = Math.min(100, Math.round((val / maxSec) * 100));
+                        return (
+                            '<div class="section-bar-card">' +
+                                '<div class="section-bar-top">' +
+                                    '<span>' + sec.label + '</span>' +
+                                    '<span>' + formatDuration(val) + '</span>' +
+                                '</div>' +
+                                '<div class="section-bar-track">' +
+                                    '<div class="section-bar-fill" style="width:' + pct + '%"></div>' +
+                                '</div>' +
+                            '</div>'
+                        );
+                    }).join("");
+                }
+
+                const tbody = document.getElementById("visits-tbody");
+                if (tbody) {
+                    if (!state.visits.length) {
+                        tbody.innerHTML = '<tr><td colspan="4" class="admin-empty">مفيش زيارات مسجلة لسه... أول ما تدخل كنزي هيظهر سجلها هنا ❤️</td></tr>';
+                    } else {
+                        tbody.innerHTML = state.visits.map(function (v) {
+                            return (
+                                '<tr>' +
+                                    '<td>' + formatTimeShort(v.entryAt) + '</td>' +
+                                    '<td>' + formatTimeShort(v.exitAt) + '</td>' +
+                                    '<td>' + v.device + '</td>' +
+                                    '<td>' + formatDuration(v.durationSec) + '</td>' +
+                                '</tr>'
+                            );
+                        }).join("");
+                    }
+                }
+            }
+
+            // =========================================================================
+            // Original Romantic Page Effects & Interactions
+            // =========================================================================
+            const canvas = document.getElementById("bg-canvas");
+            const ctx = canvas ? canvas.getContext("2d") : null;
+            let stars = [];
+
+            function resizeCanvas() {
+                if (!canvas) return;
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function initStars() {
+                stars = [];
+                const count = Math.min(44, Math.floor((window.innerWidth * window.innerHeight) / 15000));
+                for (let i = 0; i < count; i++) {
+                    stars.push({
+                        x: Math.random() * window.innerWidth,
+                        y: Math.random() * window.innerHeight,
+                        r: Math.random() * 1.7 + 0.6,
+                        speedY: Math.random() * 0.24 + 0.08,
+                        alpha: Math.random() * 0.55 + 0.2,
+                        twinkle: Math.random() * 0.02 + 0.005
+                    });
+                }
+            }
+
+            function drawStars() {
+                if (!ctx || !canvas) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    s.y -= s.speedY;
+                    s.alpha += s.twinkle;
+                    if (s.alpha > 0.85 || s.alpha < 0.15) s.twinkle = -s.twinkle;
+                    if (s.y < -6) {
+                        s.y = canvas.height + 6;
+                        s.x = Math.random() * canvas.width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = "rgba(244, 184, 196, " + s.alpha.toFixed(2) + ")";
+                    ctx.fill();
+                }
+                requestAnimationFrame(drawStars);
+            }
+
+            function spawnHearts(originX, originY, amount) {
+                const emojis = ["❤️", "💖", "💗", "🤍", "✨"];
+                for (let i = 0; i < amount; i++) {
+                    const el = document.createElement("span");
+                    el.className = "floating-heart";
+                    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    const spreadX = (Math.random() - 0.5) * 180;
+                    const riseY = -(140 + Math.random() * 200);
+                    const rot = (Math.random() - 0.5) * 50;
+                    el.style.left = originX + (Math.random() - 0.5) * 32 + "px";
+                    el.style.top = originY + (Math.random() - 0.5) * 20 + "px";
+                    el.style.setProperty("--drift-x", spreadX + "px");
+                    el.style.setProperty("--rise-y", riseY + "px");
+                    el.style.setProperty("--rot", rot + "deg");
+                    document.body.appendChild(el);
+                    setTimeout(function () {
+                        if (el.parentNode) el.parentNode.removeChild(el);
+                    }, 2400);
+                }
+            }
+
+            let toastTimer = null;
+            function showToast(message) {
+                const toast = document.getElementById("toast");
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.add("show");
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove("show");
+                }, 2600);
+            }
+
+            const jarMessages = [
+                "يا كوكي.. لو الدنيا كلها ضايقتك، أنا دايماً البيت والأمان اللي ترجعيله في أي وقت.",
+                "إنتي أحلى حاجة ربنا كتبها لي يا كوكي لو الدنيا كلها وقفت ضدك راح تلقني جمبك وراح تلقني الضهر والسند اللي مش بيتزحزح من جنبك.",
+                "مفيش حاجة في الدنيا تستاهل دموعك أو إنك تنامي مضايقة، أنا دايماً في ضهرك.",
+                "ضحكتك بتكسر أي زعل جوايا.. يارب دايماً مبسوطة ومرتاحة البال يا كوكي.",
+                "كل يوم بحمد ربنا إنك موجودة في حياتي، إنتي أحلى صدفة وأجمل اختيار.",
+                "لو حسيتي إنك تايهة أو مضغوطة، افتكري إن إيدي دايماً ممدودة ليكي ومش هسيبك.",
+                "كلامك معايا بيطمني وبيفرق في يومي جداً، اوعي تفتكري إنك تقيلة عليا لحظة.",
+                "إنتي أقوى مما تتخيلي، وكل فترة صعبة بتعدي وهتفتكريها وإنتي بتضحكي وأنا معاكي.",
+                "وجودك لوحده كفاية إنه يهوّن أي تعب، بحبك بجد وبحب كل تفصيلة فيكي.",
+                "مهما كنت مشغول، إنتي ليكي مكانك الأول والأخير في قلبي وفي وقتي."
+            ];
+            let jarIndex = 0;
+
+            let breathRunning = false;
+            let breathTimeout = null;
+
+            function stopBreathing() {
+                breathRunning = false;
+                if (breathTimeout) {
+                    clearTimeout(breathTimeout);
+                    breathTimeout = null;
+                }
+                const circle = document.getElementById("breath-circle");
+                const btn = document.getElementById("breath-btn");
+                if (circle) {
+                    circle.className = "breath-circle";
+                    circle.textContent = "جاهزة؟";
+                }
+                if (btn) btn.textContent = "ابدئي التمرين";
+            }
+
+            function runBreathCycle() {
+                const circle = document.getElementById("breath-circle");
+                if (!breathRunning || !circle) return;
+
+                circle.className = "breath-circle inhale";
+                circle.textContent = "شهيق...";
+
+                breathTimeout = setTimeout(function () {
+                    if (!breathRunning) return;
+                    circle.className = "breath-circle hold";
+                    circle.textContent = "اثبتي...";
+
+                    breathTimeout = setTimeout(function () {
+                        if (!breathRunning) return;
+                        circle.className = "breath-circle exhale";
+                        circle.textContent = "زفير...";
+
+                        breathTimeout = setTimeout(function () {
+                            if (!breathRunning) return;
+                            runBreathCycle();
+                        }, 4000);
+                    }, 2000);
+                }, 4000);
+            }
+
+            function unlockMainSite() {
+                state.unlockedEntry = true;
+                saveState();
+                const gate = document.getElementById("entry-gate");
+                const app = document.getElementById("main-app");
+                if (gate) {
+                    gate.classList.add("hidden");
+                    gate.setAttribute("aria-hidden", "true");
+                }
+                if (app) app.classList.remove("locked-blur");
+                if (!currentVisitId) startVisitSession();
+                renderAdminPanel();
+            }
+
+            function lockMainSite() {
+                closeActiveEnvelopeTimer();
+                stopBreathing();
+                state.unlockedEntry = false;
+                currentVisitId = null;
+                saveState();
+                const gate = document.getElementById("entry-gate");
+                const app = document.getElementById("main-app");
+                const input = document.getElementById("entry-password-input");
+                const err = document.getElementById("entry-error");
+                if (app) app.classList.add("locked-blur");
+                if (gate) {
+                    gate.classList.remove("hidden");
+                    gate.setAttribute("aria-hidden", "false");
+                }
+                if (input) input.value = "";
+                if (err) err.textContent = "";
+            }
+
+            function normalizePassword(raw) {
+                return String(raw || "")
+                    .trim()
+                    .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 1632); })
+                    .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 1776); });
+            }
+
+            function initApp() {
+                resizeCanvas();
+                initStars();
+                drawStars();
+
+                function onClick(el, handler) {
+                    if (!el) return;
+                    el.addEventListener("click", function (e) {
+                        handler(e, el);
+                    });
+                }
+
+                const entryForm = document.getElementById("entry-gate-form");
+                const entryInput = document.getElementById("entry-password-input");
+                const entryError = document.getElementById("entry-error");
+                const adminDrawer = document.getElementById("admin-drawer");
+
+                function attemptEntryLogin(e) {
+                    if (e && e.preventDefault) e.preventDefault();
+                    const val = normalizePassword(entryInput ? entryInput.value : "");
+                    state.loginAttempts = (state.loginAttempts || 0) + 1;
+
+                    if (val === ENTRY_PASSWORD) {
+                        if (entryError) entryError.textContent = "";
+                        if (entryInput) entryInput.value = "";
+                        unlockMainSite();
+                        showToast("نورتي مكانك يا كنزي ❤️");
+                    } else if (val === ADMIN_PASSWORD) {
+                        if (entryError) entryError.textContent = "";
+                        if (entryInput) entryInput.value = "";
+                        state.unlockedEntry = false;
+                        saveState();
+                        if (entryForm && entryForm.parentElement) {
+                            entryForm.parentElement.classList.add("hidden");
+                            entryForm.parentElement.setAttribute("aria-hidden", "true");
+                        }
+                        renderAdminPanel();
+                        if (adminDrawer) {
+                            adminDrawer.classList.add("open");
+                            adminDrawer.setAttribute("aria-hidden", "false");
+                        }
+                    } else {
+                        state.failedAttempts = (state.failedAttempts || 0) + 1;
+                        saveState();
+                        if (entryError) entryError.textContent = "كلمة السر غلط.. جربي تاني";
+                    }
+                }
+
+                if (entryForm) {
+                    entryForm.addEventListener("submit", attemptEntryLogin);
+                }
+
+                onClick(document.getElementById("lock-site-btn"), lockMainSite);
+
+                onClick(document.getElementById("admin-refresh-btn"), function () {
+                    renderAdminPanel();
+                    showToast("تم تحديث البيانات");
+                });
+
+                onClick(document.getElementById("admin-back-site-btn"), function () {
+                    if (adminDrawer) {
+                        adminDrawer.classList.remove("open");
+                        adminDrawer.setAttribute("aria-hidden", "true");
+                    }
+                    unlockMainSite();
+                });
+
+                onClick(document.getElementById("admin-lock-btn"), function () {
+                    if (adminDrawer) {
+                        adminDrawer.classList.remove("open");
+                        adminDrawer.setAttribute("aria-hidden", "true");
+                    }
+                    lockMainSite();
+                });
+
+                onClick(document.getElementById("clear-logs-btn"), function () {
+                    const fresh = createDefaultState();
+                    fresh.unlockedEntry = state.unlockedEntry;
+                    state = fresh;
+                    currentVisitId = null;
+                    activeEnvelopeId = null;
+                    activeEnvelopeStartTs = null;
+                    if (state.unlockedEntry) startVisitSession();
+                    saveState();
+                    renderAdminPanel();
+                    showToast("تم مسح سجل الزيارات والظروف");
+                });
+
+                window.addEventListener("scroll", function () {
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    if (docHeight <= 0) return;
+                    const pct = Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100)));
+                    if (pct > (state.maxScrollPct || 0)) {
+                        state.maxScrollPct = pct;
+                        saveState();
+                    }
+                }, { passive: true });
+
+                if ("IntersectionObserver" in window) {
+                    const io = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            const key = entry.target.getAttribute("data-section-key");
+                            if (!key) return;
+                            if (entry.isIntersecting) visibleSections.add(key);
+                            else visibleSections.delete(key);
+                        });
+                    }, { threshold: 0.25 });
+
+                    document.querySelectorAll("[data-section-key]").forEach(function (sec) {
+                        io.observe(sec);
+                    });
+                }
+
+                const heroHeartBtn = document.getElementById("hero-heart-btn");
+                const heroMessageBox = document.getElementById("hero-message-box");
+                onClick(heroHeartBtn, function () {
+                    const rect = heroHeartBtn.getBoundingClientRect();
+                    spawnHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 14);
+                    if (heroMessageBox) heroMessageBox.classList.add("show");
+                    state.heartClicks = (state.heartClicks || 0) + 1;
+                    saveState();
+                });
+
+                document.querySelectorAll(".accordion-trigger").forEach(function (trigger) {
+                    onClick(trigger, function () {
+                        const card = trigger.closest(".accordion-card");
+                        if (!card) return;
+                        const isOpen = card.classList.toggle("open");
+                        trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+                        const badge = trigger.querySelector(".accordion-badge");
+                        if (badge) badge.textContent = isOpen ? "اقفليه" : "افتحيه";
+
+                        const envId = card.getAttribute("data-envelope-id") || "env";
+                        const envLabel = card.getAttribute("data-envelope-label") || "ظرف";
+                        if (isOpen) {
+                            recordEnvelopeOpen(envId, envLabel);
+                        } else if (activeEnvelopeId === envId) {
+                            closeActiveEnvelopeTimer();
+                            renderAdminPanel();
+                        }
+                    });
+                });
+
+                const jarBtn = document.getElementById("jar-btn");
+                const jarDisplay = document.getElementById("jar-display");
+                onClick(jarBtn, function () {
+                    jarIndex = (jarIndex + 1) % jarMessages.length;
+                    const num = jarIndex + 1;
+                    state.jarDraws.push(num);
+                    saveState();
+                    jarDisplay.classList.add("switching");
+                    setTimeout(function () {
+                        jarDisplay.innerHTML = '<span><span class="jar-number">' + num + '.</span> ' + jarMessages[jarIndex] + "</span>";
+                        jarDisplay.classList.remove("switching");
+                    }, 160);
+                });
+
+                const breathBtn = document.getElementById("breath-btn");
+                onClick(breathBtn, function () {
+                    if (breathRunning) {
+                        stopBreathing();
+                    } else {
+                        breathRunning = true;
+                        breathBtn.textContent = "إيقاف التمرين";
+                        state.breathStarts = (state.breathStarts || 0) + 1;
+                        saveState();
+                        runBreathCycle();
+                    }
+                });
+
+                const hugBtn = document.getElementById("hug-btn");
+                const hugRevealBox = document.getElementById("hug-reveal-box");
+                onClick(hugBtn, function () {
+                    const rect = hugBtn.getBoundingClientRect();
+                    spawnHearts(rect.left + rect.width / 2, rect.top, 24);
+                    if (hugRevealBox) hugRevealBox.classList.add("show");
+                    state.hugClicks = (state.hugClicks || 0) + 1;
+                    saveState();
+                    showToast("أحلى وأدفى حضن ليكي يا كوكي 🤗❤️");
+                });
+
+                if (state.unlockedEntry) {
+                    unlockMainSite();
+                } else {
+                    if (adminDrawer) adminDrawer.setAttribute("aria-hidden", "true");
+                    renderAdminPanel();
+                }
+            }
+
+            window.addEventListener("resize", function () {
+                resizeCanvas();
+                initStars();
+            });
+
+            window.addEventListener("beforeunload", function () {
+                closeActiveEnvelopeTimer();
+                if (currentVisitId) {
+                    const visit = state.visits.find(function (v) { return v.id === currentVisitId; });
+                    if (visit) {
+                        visit.exitAt = Date.now();
+                        visit.durationSec = Math.round((visit.exitAt - visit.entryAt) / 1000);
+                    }
+                }
+                saveState();
+            });
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
