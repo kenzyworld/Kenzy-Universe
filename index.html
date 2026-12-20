@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>أجمل واحدة في الدنيا هي كنزي ❤️</title>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
     <style>
         /* Reset & Base Styles */
         *, *::before, *::after {
@@ -1214,7 +1216,7 @@
             </div>
 
             <p class="admin-note">
-                ملاحظة: التسجيل يتم محلياً عبر التخزين المتاح على نفس المتصفح/الجهاز. للمتابعة اللحظية من هاتفك عن بُعد أثناء دخول كنزي من هاتف آخر، اربط الأحداث بقاعدة بيانات مثل Firebase أو Supabase.
+                المزامنة مفعّلة عبر Firebase Realtime Database مع حفظ احتياطي محلي. تأكد من رفع الملف على استضافة ويب لعمل المتابعة اللحظية بين الأجهزة.
             </p>
         </div>
     </aside>
@@ -1226,11 +1228,13 @@
             "use strict";
 
             // =========================================================================
-            // Passwords & Storage Keys
+            // Passwords, Storage Keys & Firebase Realtime Database
             // =========================================================================
             const ENTRY_PASSWORD = "19109";
             const ADMIN_PASSWORD = "1010";
             const STORAGE_KEY = "kenzy_romantic_telemetry_v1";
+            const RTDB_URL = "https://kenzy-universe-910d7-default-rtdb.firebaseio.com/";
+            const RTDB_PATH = "kenzy_telemetry/live_state";
 
             const SECTION_DEFS = [
                 { key: "hero", label: "البطل والقلب ❤️" },
@@ -1241,6 +1245,23 @@
                 { key: "breath", label: "تمرين التنفس" },
                 { key: "closing", label: "الختام والحضن 🤗" }
             ];
+
+            let rtdbRef = null;
+            let cloudSyncTimer = null;
+            let suppressNextRemoteRender = false;
+
+            function initRealtimeDatabase() {
+                if (!window.firebase || !RTDB_URL) return null;
+                try {
+                    const app = firebase.apps.length
+                        ? firebase.app()
+                        : firebase.initializeApp({ databaseURL: RTDB_URL });
+                    rtdbRef = app.database().ref(RTDB_PATH);
+                    return rtdbRef;
+                } catch (e) {
+                    return null;
+                }
+            }
 
             // Safe storage wrapper (works in file://, mobile file managers, and restricted sandboxes)
             const memoryFallback = {};
@@ -1309,6 +1330,7 @@
                 });
                 return {
                     unlockedEntry: false,
+                    liveSessionActive: false,
                     loginAttempts: 0,
                     failedAttempts: 0,
                     maxScrollPct: 0,
@@ -1323,18 +1345,32 @@
                 };
             }
 
+            function normalizeRemoteState(raw, fallbackUnlocked) {
+                const base = createDefaultState();
+                const parsed = raw || {};
+                const visits = Array.isArray(parsed.visits)
+                    ? parsed.visits
+                    : (parsed.visits && typeof parsed.visits === "object" ? Object.values(parsed.visits) : []);
+                const jarDraws = Array.isArray(parsed.jarDraws)
+                    ? parsed.jarDraws
+                    : (parsed.jarDraws && typeof parsed.jarDraws === "object" ? Object.values(parsed.jarDraws) : []);
+
+                return Object.assign(base, parsed, {
+                    unlockedEntry: Boolean(fallbackUnlocked),
+                    liveSessionActive: Boolean(parsed.liveSessionActive),
+                    sectionTime: Object.assign(base.sectionTime, parsed.sectionTime || {}),
+                    envelopes: parsed.envelopes || {},
+                    jarDraws: jarDraws,
+                    visits: visits
+                });
+            }
+
             function loadState() {
                 const fallback = createDefaultState();
                 try {
                     const raw = safeGetItem(STORAGE_KEY);
                     if (!raw) return fallback;
-                    const parsed = JSON.parse(raw);
-                    return Object.assign(fallback, parsed, {
-                        sectionTime: Object.assign(fallback.sectionTime, parsed.sectionTime || {}),
-                        envelopes: parsed.envelopes || {},
-                        jarDraws: Array.isArray(parsed.jarDraws) ? parsed.jarDraws : [],
-                        visits: Array.isArray(parsed.visits) ? parsed.visits : []
-                    });
+                    return normalizeRemoteState(JSON.parse(raw), JSON.parse(raw).unlockedEntry);
                 } catch (e) {
                     return fallback;
                 }
@@ -1347,16 +1383,58 @@
             const visibleSections = new Set(["hero"]);
             let lastTickTs = Date.now();
 
+            function syncToCloudNow(overrideState) {
+                if (!rtdbRef) return;
+                const src = overrideState || state;
+                const payload = Object.assign({}, src, {
+                    unlockedEntry: false,
+                    liveSessionActive: Boolean(src.unlockedEntry && !document.hidden),
+                    updatedAt: Date.now()
+                });
+                suppressNextRemoteRender = true;
+                rtdbRef.set(payload).catch(function () {}).finally(function () {
+                    setTimeout(function () { suppressNextRemoteRender = false; }, 120);
+                });
+            }
+
+            function syncStateToCloud() {
+                if (!rtdbRef) return;
+                clearTimeout(cloudSyncTimer);
+                cloudSyncTimer = setTimeout(function () {
+                    syncToCloudNow(state);
+                }, 600);
+            }
+
             function saveState() {
                 try {
                     safeSetItem(STORAGE_KEY, JSON.stringify(state));
                 } catch (e) {}
+                syncStateToCloud();
+            }
+
+            function subscribeToRealtimeTelemetry() {
+                if (!rtdbRef) return;
+                rtdbRef.on("value", function (snap) {
+                    if (suppressNextRemoteRender) return;
+                    const remote = snap.val();
+                    if (!remote) return;
+                    const localUnlocked = state.unlockedEntry;
+                    state = normalizeRemoteState(remote, localUnlocked);
+                    try {
+                        safeSetItem(STORAGE_KEY, JSON.stringify(state));
+                    } catch (e) {}
+                    const drawer = document.getElementById("admin-drawer");
+                    if (drawer && drawer.classList.contains("open")) {
+                        renderAdminPanel();
+                    }
+                });
             }
 
             function startVisitSession() {
                 const now = Date.now();
                 const id = "v_" + now + "_" + Math.random().toString(36).slice(2, 6);
                 currentVisitId = id;
+                state.liveSessionActive = true;
                 state.visits.unshift({
                     id: id,
                     entryAt: now,
@@ -1410,6 +1488,7 @@
 
                 if (!state.unlockedEntry || document.hidden) return;
 
+                state.liveSessionActive = true;
                 state.totalActiveSeconds += deltaSec;
 
                 if (visibleSections.size > 0) {
@@ -1449,9 +1528,11 @@
                 const scrollEl = document.getElementById("kpi-scroll-pct");
                 const loginEl = document.getElementById("kpi-login-attempts");
 
+                const isLive = Boolean((state.unlockedEntry && !document.hidden) || state.liveSessionActive);
+
                 if (totalDurEl) totalDurEl.textContent = formatDuration(state.totalActiveSeconds);
-                if (liveStatusEl) liveStatusEl.textContent = state.unlockedEntry && !document.hidden ? "متابعة لحظية" : "خارج الجلسة";
-                if (liveSubEl) liveSubEl.textContent = state.unlockedEntry ? "كنزي داخل الموقع الآن" : "لم تسجل زيارة نشطة بعد";
+                if (liveStatusEl) liveStatusEl.textContent = isLive ? "متابعة لحظية" : "خارج الجلسة";
+                if (liveSubEl) liveSubEl.textContent = isLive ? "كنزي داخل الموقع الآن" : "لم تسجل زيارة نشطة بعد";
                 if (scrollEl) scrollEl.textContent = Math.round(state.maxScrollPct || 0) + "%";
                 if (loginEl) loginEl.textContent = (state.loginAttempts || 0) + " محاولة";
 
@@ -1631,7 +1712,7 @@
 
             const jarMessages = [
                 "يا كوكي.. لو الدنيا كلها ضايقتك، أنا دايماً البيت والأمان اللي ترجعيله في أي وقت.",
-                "إنتي أحلى حاجة ربنا كتبها لي يا كوكي لو الدنيا كلها وقفت ضدك راح تلقني جمبك وراح تلقني الضهر والسند اللي مش بيتزحزح من جنبك.",
+                "إنتي أحلى حاجة ربنا كتبها لي يا كوكي لو الدنيا كلها وقفت ضدك راح تلاقيني جنبك وراح تلاقيني الضهر والسند اللي مش بيتزحزح من جنبك.",
                 "مفيش حاجة في الدنيا تستاهل دموعك أو إنك تنامي مضايقة، أنا دايماً في ضهرك.",
                 "ضحكتك بتكسر أي زعل جوايا.. يارب دايماً مبسوطة ومرتاحة البال يا كوكي.",
                 "كل يوم بحمد ربنا إنك موجودة في حياتي، إنتي أحلى صدفة وأجمل اختيار.",
@@ -1688,6 +1769,7 @@
 
             function unlockMainSite() {
                 state.unlockedEntry = true;
+                state.liveSessionActive = true;
                 saveState();
                 const gate = document.getElementById("entry-gate");
                 const app = document.getElementById("main-app");
@@ -1704,6 +1786,7 @@
                 closeActiveEnvelopeTimer();
                 stopBreathing();
                 state.unlockedEntry = false;
+                state.liveSessionActive = false;
                 currentVisitId = null;
                 saveState();
                 const gate = document.getElementById("entry-gate");
@@ -1730,6 +1813,8 @@
                 resizeCanvas();
                 initStars();
                 drawStars();
+                initRealtimeDatabase();
+                subscribeToRealtimeTelemetry();
 
                 function onClick(el, handler) {
                     if (!el) return;
@@ -1804,12 +1889,14 @@
                 onClick(document.getElementById("clear-logs-btn"), function () {
                     const fresh = createDefaultState();
                     fresh.unlockedEntry = state.unlockedEntry;
+                    fresh.liveSessionActive = state.unlockedEntry;
                     state = fresh;
                     currentVisitId = null;
                     activeEnvelopeId = null;
                     activeEnvelopeStartTs = null;
                     if (state.unlockedEntry) startVisitSession();
                     saveState();
+                    syncToCloudNow(state);
                     renderAdminPanel();
                     showToast("تم مسح سجل الزيارات والظروف");
                 });
@@ -1907,6 +1994,12 @@
                     showToast("أحلى وأدفى حضن ليكي يا كوكي 🤗❤️");
                 });
 
+                document.addEventListener("visibilitychange", function () {
+                    if (!state.unlockedEntry) return;
+                    state.liveSessionActive = !document.hidden;
+                    syncToCloudNow(state);
+                });
+
                 if (state.unlockedEntry) {
                     unlockMainSite();
                 } else {
@@ -1929,7 +2022,11 @@
                         visit.durationSec = Math.round((visit.exitAt - visit.entryAt) / 1000);
                     }
                 }
-                saveState();
+                state.liveSessionActive = false;
+                try {
+                    safeSetItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+                syncToCloudNow(state);
             });
 
             if (document.readyState === "loading") {
